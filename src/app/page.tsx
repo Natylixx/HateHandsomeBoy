@@ -1,65 +1,48 @@
-import Image from "next/image";
+import Link from "next/link";
+import { SparklesIcon } from "lucide-react";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div className="flex flex-col items-center justify-center min-h-screen px-6 text-center animate-fade-in relative z-10 bg-gradient-to-br from-emerald-50/80 via-white to-amber-50/80 backdrop-blur-3xl overflow-hidden">
+      
+      {/* Decorative blurred background shapes */}
+      <div className="absolute top-10 left-10 w-64 h-64 bg-emerald-200 rounded-full mix-blend-multiply filter blur-3xl opacity-40 animate-float"></div>
+      <div className="absolute bottom-10 right-10 w-72 h-72 bg-amber-200 rounded-full mix-blend-multiply filter blur-3xl opacity-40 animate-float-fast"></div>
+
+      <div className="flex-1 flex flex-col items-center justify-center w-full max-w-sm mt-12 mb-20 space-y-8 animate-fade-in-up">
+        
+        {/* Logo or Icon Area */}
+        <div className="w-24 h-24 rounded-full bg-white/60 backdrop-blur-md shadow-xl shadow-emerald-200/50 flex items-center justify-center transform hover:scale-110 transition-transform duration-500 animate-pulse-glow border border-white/50">
+           <SparklesIcon className="w-12 h-12 text-emerald-500" />
+        </div>
+
+        <div className="space-y-4">
+          <h1 className="text-5xl font-extrabold tracking-tight text-gray-900 drop-shadow-sm">
+            恨<span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-amber-500">帥潮</span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="text-xl font-medium text-gray-600 leading-relaxed max-w-[280px] mx-auto mt-4">
+            恨帥潮、理解帥潮、<br/>成為帥潮
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+
+      </div>
+
+      <div className="w-full max-w-sm pb-12 animate-slide-up" style={{ animationDelay: '200ms' }}>
+        <Link 
+          href="/style-select"
+          className="group relative flex w-full justify-center rounded-2xl border border-white/20 bg-emerald-600/90 backdrop-blur-sm py-4 px-4 text-lg font-bold text-white shadow-[0_0_20px_rgba(16,185,129,0.4)] hover:bg-emerald-700 hover:shadow-[0_0_30px_rgba(16,185,129,0.6)] hover:-translate-y-1 transition-all duration-300 active:scale-[0.98] overflow-hidden"
+        >
+          {/* Shine effect on button */}
+          <div className="absolute inset-0 -translate-x-full group-hover:animate-[shimmer_1.5s_infinite] bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
+          <span className="relative flex items-center gap-2">
+            開始專屬 AI 診斷
+            <span className="flex items-center group-hover:translate-x-1 transition-transform">
+              →
+            </span>
+          </span>
+        </Link>
+        <p className="mt-5 text-xs text-gray-400 font-medium tracking-wide">✨ 為即將到來的重要約會準備吧</p>
+      </div>
     </div>
   );
 }
